@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Show the HUD only in play mode
+## This commit — Reward the bridge climb
+
+- Changed: Placed four coins along the sky bridge, bringing the level total to 24.
+- Expected to work: The HUD starts at `Coins: 0/24`, and bridge pickups count toward the completion result.
+- Verification: A headless Godot interaction check passed for one-shot scoring, `0/24` restart state, and the completion panel. A scripted bridge traversal still reached the exit. Coin placement needs a visual play check; existing object/resource exit warnings remained.
+
+## 1ca6f98 — Show the HUD only in play mode
 
 - Changed: Moved HUD visibility control to a tool script that hides it while editing and shows it as the game scene enters the tree.
 - Expected to work: The editor map stays unobstructed and the compact dark-backed HUD renders during play.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added a reusable exit area near the end labels and connected player entry to the completion panel. Updated player and development docs.
 - Expected to work: Reaching the exit stops the level, shows collected/total coins, and offers restart.
 - Verification: Godot 4.7.1 imported the scene and completed a 120-frame headless run. A later targeted headless overlap check opened the completion panel; a second check confirmed a coin scored once and restart reset the HUD and time scale. Visual gameplay remains unverified. Existing object/resource exit warnings remained.
-
-## deace6a — Add level completion display
-
-- Changed: Added a completion panel with coin total and restart button, plus a guarded completion method in the level manager.
-- Expected to work: Calling `complete_level()` once pauses game time, shows the result, and offers a restart that restores normal time. The exit trigger is added in the next commit.
-- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Completion interaction needs an in-editor play check.

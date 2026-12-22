@@ -321,6 +321,18 @@ position = Vector2(56, 59)
 [node name="Coin4" parent="Coins" unique_id=810224723 instance=ExtResource("4_lbhrr")]
 position = Vector2(136, 52)
 
+[node name="BridgeCoin1" parent="Coins" instance=ExtResource("4_lbhrr")]
+position = Vector2(905, -115)
+
+[node name="BridgeCoin2" parent="Coins" instance=ExtResource("4_lbhrr")]
+position = Vector2(985, -179)
+
+[node name="BridgeCoin3" parent="Coins" instance=ExtResource("4_lbhrr")]
+position = Vector2(1065, -225)
+
+[node name="BridgeCoin4" parent="Coins" instance=ExtResource("4_lbhrr")]
+position = Vector2(1145, -225)
+
 [node name="Labels" type="Node" parent="." unique_id=1361516567]
 
 [node name="Label" type="Label" parent="Labels" unique_id=466413037]
