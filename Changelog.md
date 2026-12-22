@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Keep the HUD readable and out of the editor view
+## This commit — Build a climb toward the exit
+
+- Changed: Added a reusable nine-platform sky bridge from the right-hand terrain toward a new high section.
+- Expected to work: The knight can begin climbing upward from the right side of the existing map. The exit is moved to the end of the route in the next commit.
+- Verification: Godot 4.7.1 imported the bridge and completed a 120-frame headless run without scene/script errors; existing object/resource exit warnings remained. Jump reach needs a play check.
+
+## 36a822e — Keep the HUD readable and out of the editor view
 
 - Changed: Hid the saved HUD canvas in the editor, showed it at runtime, reduced text sizes, and added a dark backing with higher-contrast colors.
 - Expected to work: The editor level view is unobstructed while the game shows a compact coin and controls panel over light terrain.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Guarded coin pickup against repeated overlap signals and disabled monitoring after collection.
 - Expected to work: A coin can increase the HUD count only once per level run.
 - Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; the existing object/resource exit warnings remained. Pickup behavior still needs an in-editor play check.
-
-## 0f83e5c — Show coin count in a screen HUD
-
-- Changed: Added a reusable CanvasLayer HUD, moved the score display out of world space, and initialized it from the level's coin count.
-- Expected to work: The level shows `Coins: 0/20` from the start and updates the count after pickups.
-- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without scene or script errors. It reported an exit warning about two leaked objects and one resource still in use. Visual placement and pickup behavior were not play-tested.
