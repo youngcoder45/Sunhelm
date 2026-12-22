@@ -2,22 +2,22 @@
 
 ## Current game loop
 
-The current level combines platform traversal, a single jump action, animated coins that increment the score, and slimes that patrol between raycast collision points. A screen HUD shows the coin count; an exit area opens a completion panel with restart. Contact with a kill zone disables the player's collision shape, slows the game briefly, then reloads the current scene. Music is loaded through the `Music` autoload.
+The current level combines platform traversal, a single jump action, 24 animated coins that increment the score, and slimes that patrol between raycast collision points. The right side now has a sky bridge leading to the exit. A screen HUD shows the coin count; the exit area opens a completion panel with restart. Contact with a kill zone disables the player's collision shape, slows the game briefly, then reloads the current scene. Music is loaded through the `Music` autoload.
 
 ## Feature ideas
 
 These ideas fit the current code and scene structure:
 
-1. **Finish state and level exit:** add a goal area that displays the score and offers restart/next-level actions.
+1. **Checkpoint and respawn:** save progress during the expanded climb so a late fall does not reset the entire level.
 2. **Lives and damage feedback:** replace instant restart on enemy contact with hearts, a short invulnerability window, and a clear game-over screen.
-3. **Checkpoint:** save a respawn position after the player reaches a checkpoint.
+3. **Story and menus:** add a compact story banner, a main screen, and settings as described in [`plans/future_features.md`](../plans/future_features.md).
 4. **More levels:** split the large main scene into authored level scenes and add a transition/level selector.
 5. **Power-ups:** use the existing fruit and power-up sound assets for temporary abilities such as a higher jump or speed boost.
 6. **Enemy variety:** use the second slime sprite and add distinct movement or attack patterns.
 7. **Better score HUD:** show a live coin count, total coins in the level, and a restart prompt after death.
 8. **Polish and accessibility:** add pause/restart controls, volume settings, remappable actions, and sound/visual feedback for damage and pickups.
 
-Start with a finish state, a more informative HUD, and a checkpoint: these complete the existing collect-and-survive loop without requiring a large new content pipeline.
+Start with a visual play check of the bridge, then a checkpoint and improved damage feedback. See [`plans/future_features.md`](../plans/future_features.md) for the later story and menu sequence.
 
 ## Graphify (optional code map)
 
