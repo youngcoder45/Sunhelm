@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Smooth horizontal movement
+## This commit — Buffer and forgive jumps
+
+- Changed: Added 0.10-second coyote time and jump buffering to the player.
+- Expected to work: Jump input just after leaving a ledge or just before landing still produces one jump.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Timing and feel need an in-editor play check.
+
+## 52dd2e0 — Smooth horizontal movement
 
 - Changed: Added separate ground/air acceleration and braking to the player while keeping the 130 px/s top speed.
 - Expected to work: The knight ramps into movement and stops with frame-rate-independent braking, with reduced air control.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Lightened the score label and end-message font colors in `scenes/game.tscn`.
 - Expected to work: The existing level and labels retain their previous behavior with new colors.
 - Verification: Not verified by a recorded gameplay run for this commit.
-
-## 55a4082 — Add GitHub templates, CI, and MIT license
-
-- Changed: Added bug and feature issue forms, a PR template, a Godot 4.7.1 import/startup workflow, `LICENSE`, and a README license note.
-- Expected to work: GitHub offers the templates and runs the workflow on pushes and PRs once this commit is on GitHub. The MIT license covers project code and documentation; asset credits remain separate.
-- Verification: YAML parsed locally and `git diff --check` passed. A GitHub Actions run was not recorded.
