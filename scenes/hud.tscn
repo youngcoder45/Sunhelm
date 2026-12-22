@@ -3,24 +3,35 @@
 [ext_resource type="FontFile" path="res://assests/fonts/PixelOperator8-Bold.ttf" id="1_font"]
 
 [node name="HUD" type="CanvasLayer"]
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="."]
+mouse_filter = 2
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 270.0
+offset_bottom = 58.0
+color = Color(0.035, 0.075, 0.15, 0.88)
 
 [node name="CoinLabel" type="Label" parent="."]
 offset_left = 16.0
-offset_top = 12.0
-offset_right = 220.0
-offset_bottom = 44.0
+offset_top = 11.0
+offset_right = 260.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(1, 0.91, 0.55, 1)
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 16
 text = "Coins: 0/20"
 
 [node name="ControlsHint" type="Label" parent="."]
 offset_left = 16.0
-offset_top = 48.0
-offset_right = 350.0
-offset_bottom = 70.0
+offset_top = 34.0
+offset_right = 260.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0.85, 0.94, 1, 1)
 theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 16
-text = "A/D: Move  Space/W: Jump  R: Restart"
+theme_override_font_sizes/font_size = 10
+text = "A/D Move  W/Space Jump  R Restart"
 
 [node name="CompletionPanel" type="PanelContainer" parent="."]
 visible = false
