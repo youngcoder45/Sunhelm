@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Guard the death sequence
+## This commit — Add manual level restart
+
+- Changed: Added an `R` restart action, its HUD hint and README control, and restored normal time scale before a manual reload.
+- Expected to work: Pressing R reloads the level from the start, including during the slowed death sequence.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Key input and reload need an in-editor play check.
+
+## 9fe86e0 — Guard the death sequence
 
 - Changed: Limited kill zones to one trigger, checked for a player body, and disabled its collision shape safely before the timed restart.
 - Expected to work: A hazard contact starts one restart sequence without failing on an unrelated body.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added `README.md`, `AGENTS.md`, and development notes; expanded `.gitignore`; updated the project feature marker from Godot 4.6 to 4.7.
 - Expected to work: The project remains importable in Godot 4.7 and has documented setup and controls.
 - Verification: A headless editor scan completed in the earlier session, with environment errors opening a socket and saving user editor settings. No gameplay playthrough was recorded.
-
-## dce747f — Add guide and asset credits
-
-- Changed: Added the platformer guide PDF and asset credit file; removed redundant sprite, sound, and music zip archives while keeping the extracted assets.
-- Expected to work: Existing scenes still reference the extracted asset files.
-- Verification: File presence was checked during the later repository audit. No gameplay run was recorded for this commit.

@@ -31,6 +31,7 @@ Controls:
 - **A / Left Arrow**: move left
 - **D / Right Arrow**: move right
 - **W / Space**: jump
+- **R**: restart the level
 
 ## Project layout
 

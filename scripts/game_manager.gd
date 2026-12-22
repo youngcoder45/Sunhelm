@@ -8,6 +8,11 @@ var SCORE=0
 func _ready() -> void:
 	update_score()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("restart") and not event.is_echo():
+		Engine.time_scale = 1.0
+		get_tree().reload_current_scene()
+
 
 func add_point():
 	SCORE+=1
