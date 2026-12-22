@@ -2,6 +2,24 @@
 
 Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight across platforms, collect coins, and avoid patrolling slimes. The current project contains one playable level and restarts the level when the player hits a hazard or falls into the kill zone.
 
+## Screenshots
+
+**Starting area**
+
+![The knight at the starting point above a slime and the first coins](Screenshots/Main_Page.png)
+
+**Platform crossing**
+
+![The knight on a floating platform between two coin-lined ledges](Screenshots/game_play1.png)
+
+**Later level area**
+
+![The knight beside a cluster of coins and a purple mushroom](Screenshots/game_play2.png)
+
+**Slime encounter**
+
+![The knight approaching two slimes on an icy section of the level](Screenshots/Monster_fight.png)
+
 ## Play
 
 1. Install [Godot 4.7](https://godotengine.org/download/) or a compatible later Godot 4 release.
