@@ -10,7 +10,6 @@ var SCORE=0
 var completed := false
 
 func _ready() -> void:
-	$"../HUD".show()
 	update_score()
 	restart_button.pressed.connect(restart_level)
 

@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Widen the new bridge steps
+## This commit — Show the HUD only in play mode
+
+- Changed: Moved HUD visibility control to a tool script that hides it while editing and shows it as the game scene enters the tree.
+- Expected to work: The editor map stays unobstructed and the compact dark-backed HUD renders during play.
+- Verification: Godot 4.7.1 imported the editor tool script without errors. A runtime check found the HUD and its coin label visible in the scene tree, with coin, completion, and restart checks passing. This Godot movie capture omits CanvasLayer output even for a minimal red rectangle, so on-screen HUD placement still needs a user/editor check.
+
+## 64d4cc9 — Widen the new bridge steps
 
 - Changed: Added a 64-pixel grass platform scene and used it for all nine sky-bridge steps.
 - Expected to work: The climb gives the knight wider landing space without changing the original moving platform prefab.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added a completion panel with coin total and restart button, plus a guarded completion method in the level manager.
 - Expected to work: Calling `complete_level()` once pauses game time, shows the result, and offers a restart that restores normal time. The exit trigger is added in the next commit.
 - Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Completion interaction needs an in-editor play check.
-
-## f32274f — Add manual level restart
-
-- Changed: Added an `R` restart action, its HUD hint and README control, and restored normal time scale before a manual reload.
-- Expected to work: Pressing R reloads the level from the start, including during the slowed death sequence.
-- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Key input and reload need an in-editor play check.
