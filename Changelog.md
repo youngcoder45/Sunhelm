@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Show coin count in a screen HUD
+## This commit — Award each coin once
+
+- Changed: Guarded coin pickup against repeated overlap signals and disabled monitoring after collection.
+- Expected to work: A coin can increase the HUD count only once per level run.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; the existing object/resource exit warnings remained. Pickup behavior still needs an in-editor play check.
+
+## 0f83e5c — Show coin count in a screen HUD
 
 - Changed: Added a reusable CanvasLayer HUD, moved the score display out of world space, and initialized it from the level's coin count.
 - Expected to work: The level shows `Coins: 0/20` from the start and updates the count after pickups.
