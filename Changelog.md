@@ -2,11 +2,17 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Add a level exit
+## This commit — Smooth horizontal movement
+
+- Changed: Added separate ground/air acceleration and braking to the player while keeping the 130 px/s top speed.
+- Expected to work: The knight ramps into movement and stops with frame-rate-independent braking, with reduced air control.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Feel and gap reach need an in-editor play check.
+
+## 2d03db3 — Add a level exit
 
 - Changed: Added a reusable exit area near the end labels and connected player entry to the completion panel. Updated player and development docs.
 - Expected to work: Reaching the exit stops the level, shows collected/total coins, and offers restart.
-- Verification: Godot 4.7.1 imported the new scene and completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Reaching the exit and pressing its button need an in-editor play check.
+- Verification: Godot 4.7.1 imported the scene and completed a 120-frame headless run. A later targeted headless overlap check opened the completion panel; a second check confirmed a coin scored once and restart reset the HUD and time scale. Visual gameplay remains unverified. Existing object/resource exit warnings remained.
 
 ## deace6a — Add level completion display
 
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added bug and feature issue forms, a PR template, a Godot 4.7.1 import/startup workflow, `LICENSE`, and a README license note.
 - Expected to work: GitHub offers the templates and runs the workflow on pushes and PRs once this commit is on GitHub. The MIT license covers project code and documentation; asset credits remain separate.
 - Verification: YAML parsed locally and `git diff --check` passed. A GitHub Actions run was not recorded.
-
-## 45c0282 — Show game screenshots in README
-
-- Changed: Added four screenshots and their Godot import metadata, with captions and alt text in `README.md`.
-- Expected to work: The README displays the screenshots when viewed from the repository.
-- Verification: The images were opened locally and the staged diff passed `git diff --check`. GitHub rendering was not recorded.

@@ -3,6 +3,10 @@ extends CharacterBody2D
 
 const SPEED = 130.0
 const JUMP_VELOCITY = -300.0
+const GROUND_ACCELERATION = 1100.0
+const GROUND_BRAKING = 1500.0
+const AIR_ACCELERATION = 700.0
+const AIR_BRAKING = 350.0
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
@@ -37,8 +41,10 @@ func _physics_process(delta: float) -> void:
 		
 	
 	if direction:
-		velocity.x = direction * SPEED
+		var acceleration := GROUND_ACCELERATION if is_on_floor() else AIR_ACCELERATION
+		velocity.x = move_toward(velocity.x, direction * SPEED, acceleration * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		var braking := GROUND_BRAKING if is_on_floor() else AIR_BRAKING
+		velocity.x = move_toward(velocity.x, 0, braking * delta)
 
 	move_and_slide()
