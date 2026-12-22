@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Plan story and menu flow
+## This commit — Map out progression from the bridge to the bell tower
+
+- Changed: Added a roadmap and six plans for traversal, benches, feedback, combat, Windmill Pass and the Bellkeeper.
+- Expected to work: Contributors can follow the suggested order and use the play checks to evaluate each feature.
+- Verification: Checked all eight local links in the plans and confirmed the current level has 24 coin instances. Documentation only.
+
+## 6e17a42 — Plan story and menu flow
 
 - Changed: Added a tracked future plan for a top story banner, main menu, and settings; updated development notes for the 24-coin sky-bridge level.
 - Expected to work: Contributors can follow an ordered scope and completion checks for the next presentation features.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added 0.10-second coyote time and jump buffering to the player.
 - Expected to work: Jump input just after leaving a ledge or just before landing still produces one jump.
 - Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Timing and feel need an in-editor play check.
-
-## 52dd2e0 — Smooth horizontal movement
-
-- Changed: Added separate ground/air acceleration and braking to the player while keeping the 130 px/s top speed.
-- Expected to work: The knight ramps into movement and stops with frame-rate-independent braking, with reduced air control.
-- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Feel and gap reach need an in-editor play check.
