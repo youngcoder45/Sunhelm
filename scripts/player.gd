@@ -9,6 +9,9 @@ const AIR_ACCELERATION = 700.0
 const AIR_BRAKING = 350.0
 const COYOTE_DURATION = 0.10
 const JUMP_BUFFER_DURATION = 0.10
+const FALL_GRAVITY_MULTIPLIER = 1.45
+const MAX_FALL_SPEED = 480.0
+const JUMP_CUT_MULTIPLIER = 0.5
 var coyote_time := 0.0
 var jump_buffer_time := 0.0
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -17,7 +20,11 @@ var jump_buffer_time := 0.0
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		var gravity := get_gravity()
+		if velocity.y > 0.0:
+			gravity *= FALL_GRAVITY_MULTIPLIER
+		velocity += gravity * delta
+		velocity.y = minf(velocity.y, MAX_FALL_SPEED)
 
 	if is_on_floor():
 		coyote_time = COYOTE_DURATION
@@ -31,6 +38,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		jump_buffer_time = 0.0
 		coyote_time = 0.0
+	if Input.is_action_just_released("jump") and velocity.y < 0.0:
+		velocity.y *= JUMP_CUT_MULTIPLIER
 
 # Get input direction : 1 -1 0
 	var direction := Input.get_axis("move_left", "move_right")

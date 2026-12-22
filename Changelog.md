@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Buffer and forgive jumps
+## This commit — Add variable jump height and faster falling
+
+- Changed: Cut upward velocity when jump is released, increased falling gravity to 1.45×, and capped fall speed at 480 px/s.
+- Expected to work: Short presses produce lower jumps and descent is quicker without raising the initial jump speed.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Jump arcs and level reach need an in-editor play check.
+
+## a1a4a1c — Buffer and forgive jumps
 
 - Changed: Added 0.10-second coyote time and jump buffering to the player.
 - Expected to work: Jump input just after leaving a ledge or just before landing still produces one jump.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added this changelog and required its upkeep in `AGENTS.md`.
 - Expected to work: Maintainers can see the purpose and known verification status of recent commits.
 - Verification: Compared the entries below with `git log -10` and inspected the latest game-scene diff. No gameplay run was performed for this documentation change.
-
-## ed5f56a — Update game scene labels
-
-- Changed: Lightened the score label and end-message font colors in `scenes/game.tscn`.
-- Expected to work: The existing level and labels retain their previous behavior with new colors.
-- Verification: Not verified by a recorded gameplay run for this commit.
