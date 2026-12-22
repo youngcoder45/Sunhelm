@@ -1,0 +1,51 @@
+# Changelog
+
+The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
+
+## This commit — Add rolling commit history
+
+- Changed: Added this changelog and required its upkeep in `AGENTS.md`.
+- Expected to work: Maintainers can see the purpose and known verification status of recent commits.
+- Verification: Compared the entries below with `git log -10` and inspected the latest game-scene diff. No gameplay run was performed for this documentation change.
+
+## ed5f56a — Update game scene labels
+
+- Changed: Lightened the score label and end-message font colors in `scenes/game.tscn`.
+- Expected to work: The existing level and labels retain their previous behavior with new colors.
+- Verification: Not verified by a recorded gameplay run for this commit.
+
+## 55a4082 — Add GitHub templates, CI, and MIT license
+
+- Changed: Added bug and feature issue forms, a PR template, a Godot 4.7.1 import/startup workflow, `LICENSE`, and a README license note.
+- Expected to work: GitHub offers the templates and runs the workflow on pushes and PRs once this commit is on GitHub. The MIT license covers project code and documentation; asset credits remain separate.
+- Verification: YAML parsed locally and `git diff --check` passed. A GitHub Actions run was not recorded.
+
+## 45c0282 — Show game screenshots in README
+
+- Changed: Added four screenshots and their Godot import metadata, with captions and alt text in `README.md`.
+- Expected to work: The README displays the screenshots when viewed from the repository.
+- Verification: The images were opened locally and the staged diff passed `git diff --check`. GitHub rendering was not recorded.
+
+## ebed9d8 — Ignore local plan files
+
+- Changed: Added `*plan.md` to `.gitignore`.
+- Expected to work: Matching plan files stay local unless explicitly forced into Git.
+- Verification: The earlier `implementation_plan.md` was observed as ignored by this rule. No gameplay change.
+
+## 8893dbb — Add project documentation
+
+- Changed: Added `README.md`, `AGENTS.md`, and development notes; expanded `.gitignore`; updated the project feature marker from Godot 4.6 to 4.7.
+- Expected to work: The project remains importable in Godot 4.7 and has documented setup and controls.
+- Verification: A headless editor scan completed in the earlier session, with environment errors opening a socket and saving user editor settings. No gameplay playthrough was recorded.
+
+## dce747f — Add guide and asset credits
+
+- Changed: Added the platformer guide PDF and asset credit file; removed redundant sprite, sound, and music zip archives while keeping the extracted assets.
+- Expected to work: Existing scenes still reference the extracted asset files.
+- Verification: File presence was checked during the later repository audit. No gameplay run was recorded for this commit.
+
+## 91f894a — Initial game commit
+
+- Changed: Introduced the Godot project, level, knight movement, coins, patrolling slimes, kill zones, music, sprites, sounds, and fonts.
+- Expected to work: The main scene provides the basic run, jump, collect, and restart loop described in the scripts and scenes.
+- Verification: A later audit found the scene resource paths and UIDs present and signal method names matched. A complete gameplay run was not recorded.

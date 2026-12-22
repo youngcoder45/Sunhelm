@@ -21,6 +21,13 @@
 - Also commit a complete, reviewable feature or fix as its own commit, even if it is under 20 lines. Documentation-only edits can be grouped into a coherent documentation commit.
 - Before committing, inspect the diff and make sure unrelated user changes are not included. Use a specific commit message describing the change.
 
+## Changelog
+
+- Strictly maintain the root `Changelog.md` with one entry for each of the latest **up to 10 commits**, newest first. Update it as part of every commit, including documentation-only commits; remove the oldest entry when the list would exceed 10.
+- Each entry must state the commit identifier or, for the commit being created, `This commit`, the actual changes, what functionality is expected to work, and the verification performed. Record `Not verified` when there is no evidence; never infer a successful playthrough from a file diff or a zero exit code alone.
+- Before each commit, inspect `git log -10 --oneline` and the relevant diff so entries describe the real changes. On the next commit, replace the previous `This commit` label with its actual short hash and add a new `This commit` entry. A commit cannot contain its own hash in its contents.
+- If a gameplay change affects an earlier working claim, update the current entry and explain the new status. Keep the changelog focused on recent history; the Git log holds older history.
+
 ## Verification
 
 - For gameplay or scene changes, run the project with Godot when available and check the relevant scene or behavior.
