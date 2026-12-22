@@ -1,6 +1,6 @@
 # Sunhelm
 
-Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight across platforms, collect coins, and avoid patrolling slimes. Reach the exit to complete the level, or restart after hitting a hazard or falling into the kill zone.
+Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight across platforms, collect coins, and avoid patrolling slimes. Climb the sky bridge at the right side of the level and reach its exit, or restart after hitting a hazard or falling into the kill zone.
 
 ## Screenshots
 

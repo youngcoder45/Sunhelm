@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Build a climb toward the exit
+## This commit — Place the exit at the end of the bridge
+
+- Changed: Moved the level exit to the last sky platform and removed the old end labels, which appeared before the route was complete.
+- Expected to work: The knight reaches the completion trigger after the new climb instead of in midair above the old map.
+- Verification: Godot 4.7.1 completed a 120-frame headless run and a targeted overlap check opened the relocated exit panel. A simulated jump from Step1 landed on Step2. Full bridge traversal and visual placement remain unverified; existing object/resource exit warnings remained.
+
+## 03bff58 — Build a climb toward the exit
 
 - Changed: Added a reusable nine-platform sky bridge from the right-hand terrain toward a new high section.
 - Expected to work: The knight can begin climbing upward from the right side of the existing map. The exit is moved to the end of the route in the next commit.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Limited kill zones to one trigger, checked for a player body, and disabled its collision shape safely before the timed restart.
 - Expected to work: A hazard contact starts one restart sequence without failing on an unrelated body.
 - Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Contact and respawn still require an in-editor play check.
-
-## 05e5bcf — Award each coin once
-
-- Changed: Guarded coin pickup against repeated overlap signals and disabled monitoring after collection.
-- Expected to work: A coin can increase the HUD count only once per level run.
-- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; the existing object/resource exit warnings remained. Pickup behavior still needs an in-editor play check.
