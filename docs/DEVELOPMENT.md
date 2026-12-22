@@ -2,7 +2,7 @@
 
 ## Current game loop
 
-The current level combines platform traversal, a single jump action, animated coins that increment the score, and slimes that patrol between raycast collision points. Contact with a kill zone removes the player's collision shape, slows the game briefly, then reloads the current scene. Music is loaded through the `Music` autoload.
+The current level combines platform traversal, a single jump action, animated coins that increment the score, and slimes that patrol between raycast collision points. A screen HUD shows the coin count; an exit area opens a completion panel with restart. Contact with a kill zone disables the player's collision shape, slows the game briefly, then reloads the current scene. Music is loaded through the `Music` autoload.
 
 ## Feature ideas
 

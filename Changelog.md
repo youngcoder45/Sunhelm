@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Add level completion display
+## This commit — Add a level exit
+
+- Changed: Added a reusable exit area near the end labels and connected player entry to the completion panel. Updated player and development docs.
+- Expected to work: Reaching the exit stops the level, shows collected/total coins, and offers restart.
+- Verification: Godot 4.7.1 imported the new scene and completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Reaching the exit and pressing its button need an in-editor play check.
+
+## deace6a — Add level completion display
 
 - Changed: Added a completion panel with coin total and restart button, plus a guarded completion method in the level manager.
 - Expected to work: Calling `complete_level()` once pauses game time, shows the result, and offers a restart that restores normal time. The exit trigger is added in the next commit.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added four screenshots and their Godot import metadata, with captions and alt text in `README.md`.
 - Expected to work: The README displays the screenshots when viewed from the repository.
 - Verification: The images were opened locally and the staged diff passed `git diff --check`. GitHub rendering was not recorded.
-
-## ebed9d8 — Ignore local plan files
-
-- Changed: Added `*plan.md` to `.gitignore`.
-- Expected to work: Matching plan files stay local unless explicitly forced into Git.
-- Verification: The earlier `implementation_plan.md` was observed as ignored by this rule. No gameplay change.

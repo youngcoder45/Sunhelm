@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://tygup6o32q4d" path="res://scenes/slime.tscn" id="6_p57ef"]
 [ext_resource type="FontFile" uid="uid://d3pd27tyq4ypu" path="res://assests/fonts/PixelOperator8.ttf" id="7_u5sy4"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://scenes/level_exit.tscn" id="10_exit"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("1_yqjtg")
@@ -350,6 +351,9 @@ theme_override_colors/font_color = Color(0.9418495, 0.8851204, 0.8870029, 1)
 theme_override_fonts/font = ExtResource("7_u5sy4")
 theme_override_font_sizes/font_size = 8
 text = "Yay You made it!!"
+
+[node name="LevelExit" parent="." instance=ExtResource("10_exit")]
+position = Vector2(937, -185)
 
 [node name="Enemies" type="Node" parent="." unique_id=525710858]
 

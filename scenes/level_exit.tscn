@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level_exit.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assests/fonts/PixelOperator8-Bold.ttf" id="2_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(28, 44)
+
+[node name="LevelExit" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -16.0
+offset_top = -28.0
+offset_right = 22.0
+offset_bottom = -12.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 8
+text = "EXIT"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

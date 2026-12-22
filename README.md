@@ -1,6 +1,6 @@
 # Sunhelm
 
-Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight across platforms, collect coins, and avoid patrolling slimes. The current project contains one playable level and restarts the level when the player hits a hazard or falls into the kill zone.
+Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight across platforms, collect coins, and avoid patrolling slimes. Reach the exit to complete the level, or restart after hitting a hazard or falling into the kill zone.
 
 ## Screenshots
 
@@ -51,6 +51,7 @@ The spelling `assests/` is part of the existing resource paths. Keep it as-is un
 - `scenes/slime.tscn` and `scripts/slime.gd` implement a simple patrol enemy.
 - `scenes/coin.tscn` awards points and plays a pickup animation and sound.
 - `scenes/hud.tscn` keeps the coin count and control hint visible on screen.
+- `scenes/level_exit.tscn` opens the completion panel when the knight reaches the exit.
 - `scenes/killzone.tscn` slows time briefly, then reloads the level.
 - `scenes/music.tscn` is registered as the `Music` autoload.
 
