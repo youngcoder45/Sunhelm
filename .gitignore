@@ -16,3 +16,4 @@ Thumbs.db
 # Optional Graphify generated indexes and caches
 .graphify/
 graphify-out/
+*plan.md
