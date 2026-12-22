@@ -1,3 +1,18 @@
-# Godot 4+ specific ignores
+# Godot generated editor and import data
 .godot/
-/android/
+
+# Exported builds
+/build/
+/dist/
+/export.cfg
+/export_presets.cfg
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Optional Graphify generated indexes and caches
+.graphify/
+graphify-out/
