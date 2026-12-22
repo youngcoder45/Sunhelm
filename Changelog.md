@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Award each coin once
+## This commit — Guard the death sequence
+
+- Changed: Limited kill zones to one trigger, checked for a player body, and disabled its collision shape safely before the timed restart.
+- Expected to work: A hazard contact starts one restart sequence without failing on an unrelated body.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Contact and respawn still require an in-editor play check.
+
+## 05e5bcf — Award each coin once
 
 - Changed: Guarded coin pickup against repeated overlap signals and disabled monitoring after collection.
 - Expected to work: A coin can increase the HUD count only once per level run.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added the platformer guide PDF and asset credit file; removed redundant sprite, sound, and music zip archives while keeping the extracted assets.
 - Expected to work: Existing scenes still reference the extracted asset files.
 - Verification: File presence was checked during the later repository audit. No gameplay run was recorded for this commit.
-
-## 91f894a — Initial game commit
-
-- Changed: Introduced the Godot project, level, knight movement, coins, patrolling slimes, kill zones, music, sprites, sounds, and fonts.
-- Expected to work: The main scene provides the basic run, jump, collect, and restart loop described in the scripts and scenes.
-- Verification: A later audit found the scene resource paths and UIDs present and signal method names matched. A complete gameplay run was not recorded.
