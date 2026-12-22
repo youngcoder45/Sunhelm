@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a gameplay, level, or accessibility improvement
+title: "[Feature] "
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to add?
+      description: Describe the player-facing behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why would it improve the game?
+      description: Explain the problem or opportunity in the current level.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Example or design notes
+      description: Include controls, references, or sketches if useful.

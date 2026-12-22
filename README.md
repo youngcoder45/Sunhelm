@@ -59,3 +59,7 @@ Godot imports source assets into the local `.godot/` directory. That cache is ge
 ## Asset credits
 
 The included asset pack credits and license notes are in [`assests/LICENSE & CREDITS.txt`](<assests/LICENSE & CREDITS.txt>). The file states that the pack assets are CC0 and lists the original sprite, sound, music, and font creators. Keep those credits with the assets.
+
+## License
+
+The project code and documentation are available under the [MIT License](LICENSE). Bundled third-party assets retain the licensing and attribution stated in the asset credits file above.
