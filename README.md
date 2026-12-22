@@ -49,6 +49,7 @@ The spelling `assests/` is part of the existing resource paths. Keep it as-is un
 - `scenes/player.tscn` and `scripts/player.gd` implement movement and animations.
 - `scenes/slime.tscn` and `scripts/slime.gd` implement a simple patrol enemy.
 - `scenes/coin.tscn` awards points and plays a pickup animation and sound.
+- `scenes/hud.tscn` keeps the coin count and control hint visible on screen.
 - `scenes/killzone.tscn` slows time briefly, then reloads the level.
 - `scenes/music.tscn` is registered as the `Music` autoload.
 

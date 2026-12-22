@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Add rolling commit history
+## This commit — Show coin count in a screen HUD
+
+- Changed: Added a reusable CanvasLayer HUD, moved the score display out of world space, and initialized it from the level's coin count.
+- Expected to work: The level shows `Coins: 0/20` from the start and updates the count after pickups.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without scene or script errors. It reported an exit warning about two leaked objects and one resource still in use. Visual placement and pickup behavior were not play-tested.
+
+## 8efb12b — Add rolling commit history
 
 - Changed: Added this changelog and required its upkeep in `AGENTS.md`.
 - Expected to work: Maintainers can see the purpose and known verification status of recent commits.
