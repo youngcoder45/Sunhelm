@@ -21,3 +21,21 @@ offset_bottom = 70.0
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 16
 text = "A/D: Move  Space/W: Jump  R: Restart"
+
+[node name="CompletionPanel" type="PanelContainer" parent="."]
+visible = false
+offset_left = 360.0
+offset_top = 220.0
+offset_right = 790.0
+offset_bottom = 380.0
+
+[node name="Contents" type="VBoxContainer" parent="CompletionPanel"]
+
+[node name="ResultLabel" type="Label" parent="CompletionPanel/Contents"]
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 24
+text = "Level complete!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CompletionPanel/Contents"]
+text = "Restart"

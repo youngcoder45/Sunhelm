@@ -2,7 +2,13 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Add manual level restart
+## This commit — Add level completion display
+
+- Changed: Added a completion panel with coin total and restart button, plus a guarded completion method in the level manager.
+- Expected to work: Calling `complete_level()` once pauses game time, shows the result, and offers a restart that restores normal time. The exit trigger is added in the next commit.
+- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Completion interaction needs an in-editor play check.
+
+## f32274f — Add manual level restart
 
 - Changed: Added an `R` restart action, its HUD hint and README control, and restored normal time scale before a manual reload.
 - Expected to work: Pressing R reloads the level from the start, including during the slowed death sequence.
@@ -55,9 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Added `*plan.md` to `.gitignore`.
 - Expected to work: Matching plan files stay local unless explicitly forced into Git.
 - Verification: The earlier `implementation_plan.md` was observed as ignored by this rule. No gameplay change.
-
-## 8893dbb — Add project documentation
-
-- Changed: Added `README.md`, `AGENTS.md`, and development notes; expanded `.gitignore`; updated the project feature marker from Godot 4.6 to 4.7.
-- Expected to work: The project remains importable in Godot 4.7 and has documented setup and controls.
-- Verification: A headless editor scan completed in the earlier session, with environment errors opening a socket and saving user editor settings. No gameplay playthrough was recorded.
