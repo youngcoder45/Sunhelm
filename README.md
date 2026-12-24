@@ -20,6 +20,10 @@ Sunhelm is a small 2D pixel-art platformer made with Godot 4.7. Guide the knight
 
 ![The knight approaching two slimes on an icy section of the level](Screenshots/Monster_fight.png)
 
+**Level Completion**
+
+![Exit Door](Screenshots/LevelComplete.png)
+
 ## Play
 
 1. Install [Godot 4.7](https://godotengine.org/download/) or a compatible later Godot 4 release.
