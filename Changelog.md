@@ -2,7 +2,19 @@
 
 The latest **up to 10 commits** are listed newest first. “Expected to work” describes what the committed files provide; “Verification” says what was actually checked. `This commit` is resolved to its short hash in the next commit because a commit cannot contain its own hash.
 
-## This commit — Map out progression from the bridge to the bell tower
+## This commit — Repair WAV container padding for Godot import
+
+- Changed: Added the required RIFF padding byte to the odd-sized data chunks in coin, explosion, jump, and tap WAV files and corrected their RIFF lengths. Audio sample bytes and import metadata are unchanged.
+- Expected to work: Godot 4.7.1 can import all sound effects on a fresh checkout without `FileAccessMemory.seek` errors.
+- Verification: A fresh Godot 4.7.1 headless import of a clean project copy produced no import errors. A 120-frame headless run started the game but reported the existing MP3 resource leak at shutdown. Full gameplay and sound playback were not checked.
+
+## e03f69c — Add level completion screenshot and extend upper terrain
+
+- Changed: Added the level completion screenshot and README section; edited the game scene's upper tile map and assigned persistent IDs to several nodes.
+- Expected to work: The README shows the completion view and the upper level has the revised terrain layout.
+- Verification: Not verified.
+
+## ca8e766 — Map out progression from the bridge to the bell tower
 
 - Changed: Added a roadmap and six plans for traversal, benches, feedback, combat, Windmill Pass and the Bellkeeper.
 - Expected to work: Contributors can follow the suggested order and use the play checks to evaluate each feature.
@@ -49,15 +61,3 @@ The latest **up to 10 commits** are listed newest first. “Expected to work” 
 - Changed: Hid the saved HUD canvas in the editor, showed it at runtime, reduced text sizes, and added a dark backing with higher-contrast colors.
 - Expected to work: The editor level view is unobstructed while the game shows a compact coin and controls panel over light terrain.
 - Verification: Godot 4.7.1 completed a 120-frame headless run without script errors. Runtime layout still needs a visual check; existing object/resource exit warnings remained.
-
-## cdc1036 — Add variable jump height and faster falling
-
-- Changed: Cut upward velocity when jump is released, increased falling gravity to 1.45×, and capped fall speed at 480 px/s.
-- Expected to work: Short presses produce lower jumps and descent is quicker without raising the initial jump speed.
-- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Jump arcs and level reach need an in-editor play check.
-
-## a1a4a1c — Buffer and forgive jumps
-
-- Changed: Added 0.10-second coyote time and jump buffering to the player.
-- Expected to work: Jump input just after leaving a ledge or just before landing still produces one jump.
-- Verification: Godot 4.7.1 completed a 120-frame headless run outside the sandbox without script errors; existing object/resource exit warnings remained. Timing and feel need an in-editor play check.
