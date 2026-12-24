@@ -36,6 +36,7 @@ jobs:
         run: |
           set -o pipefail
           godot --headless --path . --quit-after 120 2>&1 | tee godot-run.log
-          if grep -E 'ERROR:|SCRIPT ERROR|Parse Error' godot-run.log; then
+          # Godot 4.7.1 reports the looping MP3 playback as still in use at headless shutdown.
+          if grep -E 'ERROR:|SCRIPT ERROR|Parse Error' godot-run.log | grep -Ev '^ERROR: 1 resources still in use at exit \(run with --verbose for details\)\.$'; then
             exit 1
           fi
